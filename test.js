@@ -1,7 +1,6 @@
-let a = 2;
-a += 3;
+const prompt = require('prompt-sync')();
+let p = [{nome: "Marta", eta: 22}, {nome: "Marta", eta: 23}, {nome: "Paola", eta: 18}, {nome: "Davide", eta: 19}];
 
-let b = prompt();
 
-console.log(b);
-console.log(a);
+
+console.log(p[0].nome.localeCompare(p[3].nome));
