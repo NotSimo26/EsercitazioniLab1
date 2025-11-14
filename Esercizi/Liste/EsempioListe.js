@@ -87,7 +87,7 @@ function listPush(head,value){
     if (head.next){
         listPush(head.next, value); //uso la ricorsione per scorrere la lista e arrivare in fondo (in coda)
     }else{
-        head.next = {value: value, next: null};
+        listInsert(head, value);
     }
     return head;
 }
