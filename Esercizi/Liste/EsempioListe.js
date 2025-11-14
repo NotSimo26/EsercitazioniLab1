@@ -165,12 +165,68 @@ function listToArray(head){
     return myArr;
 }
 
+// Restituisce il nodo alla posizione n (la testa ha posizione 0)
+function listNth(head, n){
+    if (n<0) return null;
+    if (n===0){
+        return head;
+    }else{
+        if (head.next){
+            return listNth(head.next, n - 1)
+        }
+    }
+    return null;
+}
+
+// restituisce true se la lista e' ordinata in modo non decrescente
+function listIsSort(head){
+    if (!head.next || !head) return true;
+    return head.value <= head.next.value && listIsSort(head.next);
+}
+
+// restituisce una nuova lista i cui valori sono il risultato dell'applicazione
+// di f ai valori della lista originale
+function listMap(head, f){
+    if(!head) return null;
+    let newList = {value: f(head.value), next: listMap(head.next, f)};
+    return newList;
+}
+
+// Restituisce true se le due liste sono uguali, ovvero che hanno valori
+// uguali nello stesso ordine
+function listEquals(l1, l2){
+    if (!l1 && !l2) return true;
+    // se uno dei due e' vuoto mentre l'altro no allora ritorno false, uso l'or
+    // perche tanto con l'if nella riga precedente ho gia escluso il caso in cui
+    // tutti e due sono vuoti, in alternativa potrei usare lo xor per escludere quel caso
+    if (!l1 || !l2) return false;
+    return l1.value === l2.value && listEquals(l1.next, l2.next);
+
+}
+
+
+// Restituisce una lista ottenuta rimuovendo deleteCountnodi a partire dalla posizione start
+// assumento che il primo nodo abbia indice 0
+function listSplice(head, start, deleteCount){
+    if (!head) return null;
+    if(start>0){
+        return {value: head.value, next: listSplice(head.next, start - 1, deleteCount)};
+    }
+    //Punto di rimozione
+    if(deleteCount>0){
+        return listSplice(head.next, 0, deleteCount - 1);
+    }
+    return head;
+}
 
 let myList = {value: 2, next: {value: 35, next: null}};
 let yourList = {value: 5, next: {value: 8, next: null}};
 
-listPush(yourList, 53)
-listPush(yourList, 64)
-console.log(yourList)
-console.log("\n", listToArray(yourList))
+listPush(yourList, 53);
+listPush(yourList, 64);
+console.log(yourList);
+console.log("\n", listToArray(yourList));
+console.log("\n", listToArray(listMap(yourList, x => x-2)));
+console.log("\n", listEquals(yourList, listCopy(yourList)));
+
 
