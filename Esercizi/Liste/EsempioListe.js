@@ -43,6 +43,15 @@ function listInsert(x, value){
     x.next = {value: value, next : next};
 }
 
+
+// gli inserimenti e rimozioni nelle liste (push, pop, shift unshift) li
+// ho scritti in modo che modifichino il riferimento della lista dato come parametro
+// pero' in alternativa si potrebbe fare in modo che creino una nuova lista e restituisca 
+// quella, pero' credo abbia piu senso la prima versione, perche' cosi per fare un inserimento
+// ad una lista ti basta richiamare la funzione mettendo quella come parametro
+// Es: listShift(myList)
+
+
 // Rimuove il nodo in testa e restituisce una coppia 
 // [testa aggiornata, valore rimosso]
 function listShift(head){
@@ -120,11 +129,48 @@ function listCopy(head){
     return newList;
 }
 
+// collega la lista b in fondo ad a, modificando i riferimenti 
+// di a e non creando nessun nuovo nodo
+function listConcat(a, b){
+    if (!a || !b) return; // se non ho tutte e due le liste non posso fare nulla
+    if(a.next){
+        // se a ha un successivo allora richiamo la funzione ricorsivamente
+        // per scorrermi la lista fino a quando non ci sara' un successivo
+        // quindi sara' il nodo coda
+        listConcat(a.next, b);
+    }else{
+        // se a non ha un successivo (quindi a e' la coda)
+        // concateno la lista b mettendo il next della coda di a
+        // che punta alla testa di b
+        a.next = b;
+    }
+}
 
-let myList = {value: 2, next: null};
+// restituisce un array contenente tutti i valori della lista, 
+// nell’ordine in cui compaiono
+function listToArray(head){
+    if (!head) return null;  // di nuovo, se non ho la lista non faccio nulla
+    let myArr = [];
+    // inserisco il valore del nodo attuale (inizialmente la testa)
+    // nell'array
+    if (head.value){
+        myArr.push(head.value);
+    }
+    if (head.next){
+        // se c'e' un next allora ricorsivamente richiamo la funzione 
+        // e concateno l'array restituito 
+        let nextArray = listToArray(head.next);
+        myArr = myArr.concat(nextArray);
+    }
+    return myArr;
+}
+
+
+let myList = {value: 2, next: {value: 35, next: null}};
 let yourList = {value: 5, next: {value: 8, next: null}};
 
-
-listPush(yourList, 40);
-listPrint(yourList);
+listPush(yourList, 53)
+listPush(yourList, 64)
+console.log(yourList)
+console.log("\n", listToArray(yourList))
 
