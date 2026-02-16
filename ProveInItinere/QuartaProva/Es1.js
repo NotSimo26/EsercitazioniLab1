@@ -4,7 +4,7 @@ class MediaMobile {
               // ogni volta che applico la formula, rimuovo il valore salvato "piu vecchio" e ci aggiungo quello appena calcolato 
     constructor(k, ...values){
         this.#k = k;
-        this.#values = values.slice(); // prendo tutti i valori dati come parametro e li trasformo in un array usando il metodo slice
+        this.#values = values;
     }
     *succ(){
         let counter = 0; // banalmente lo uso per capire se devo utilizzare la formula o semplicemente restituire uno dei valori iniziali
