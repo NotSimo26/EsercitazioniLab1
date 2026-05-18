@@ -44,5 +44,16 @@ let myMatrix2 = [
     [1,4,7,3]
 ]
 
-console.log(calculateDeterminant(myMatrix));
-console.log(calculateDeterminant(myMatrix2));
+let hugeMatrix = []
+for (let i = 0; i < 11; i++){
+    hugeMatrix[i] = []
+    for (let j = 0; j < 11; j++){
+        hugeMatrix[i][j] = 1;
+    }
+    hugeMatrix[i][i] = 0;
+}
+
+const start = performance.now()
+console.log(calculateDeterminant(hugeMatrix));
+const end = performance.now()
+console.log(`Tempo: ${(end - start).toFixed(6)} ms`);
