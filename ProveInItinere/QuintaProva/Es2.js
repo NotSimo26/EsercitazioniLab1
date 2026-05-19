@@ -85,9 +85,8 @@ cav.preleva(20, "Test")
 cav.preleva(30, "ciao")
 cav.versa(10, "er")
 
-console.log(cav.estratto(1));
-let a = Caveau.estratto()
-console.log(Caveau.transazioni())
-a[0][0].importo = 99999999
-a[0][0].causale = "HACKERATO!+!+!+!+"
-console.log(Caveau.transazioni())
+let a = cav.estratto()
+a[0].importo = 99999999
+a[0].causale = "HACKERATO!?!?!?!?"
+console.log(a[0])
+console.log(cav.estratto()[0])
